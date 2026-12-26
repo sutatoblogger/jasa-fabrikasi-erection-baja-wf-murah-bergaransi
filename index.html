@@ -115,7 +115,8 @@
     .faq-q { display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; font-weight: 700; font-size: 1rem; color: #FFFFFF; }
     .faq-a { margin-top: 0.75rem; font-size: 0.93rem; color: #CBD5E1; display: none; padding-top: 0.75rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }
     .faq-item.open .faq-a { display: block; }
-    .voice-btn { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.5); color: var(--amber-light); padding: 0.3rem 0.68rem; border-radius: 0.5rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .voice-btn { display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(245, 158, 11, 0.18); border: 1px solid rgba(245, 158, 11, 0.5); color: var(--amber-light); padding: 0.3rem 0.68rem; border-radius: 0.5rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: background 0.2s ease, border-color 0.2s ease; }
+    .voice-btn[data-speaking="true"] { background: rgba(220, 38, 38, 0.28); border-color: rgba(248, 113, 113, 0.8); color: #FECACA; }
 
     .tags-wrap { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1rem; }
     .tag { padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8rem; background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.32); color: #FDE68A; }
@@ -457,9 +458,9 @@
         <div class="glass faq-item open">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Apakah survei lokasi dan perhitungan teknis baja WF gratis?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, PT Mitra Sentosa Rahardja menyediakan survei lokasi gratis serta perhitungan teknis sesuai gambar kerja di Jabodetabek, Cikarang, Karawang, dan Bekasi.')">
+            <button type="button" class="voice-btn" data-speaking="false" onclick="event.stopPropagation(); speakText('Ya, PT Mitra Sentosa Rahardja menyediakan survei lokasi gratis serta perhitungan teknis sesuai gambar kerja di Jabodetabek, Cikarang, Karawang, dan Bekasi.', this)">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              Dengarkan
+              <span class="voice-label">Dengarkan</span>
             </button>
           </div>
           <div class="faq-a">Ya, PT Mitra Sentosa Rahardja (MSR Engineering) menyediakan <strong>survei lokasi GRATIS</strong> serta perhitungan teknis sesuai gambar kerja atau kebutuhan lapangan di Jabodetabek, Cikarang, Karawang, dan Bekasi.</div>
@@ -468,9 +469,9 @@
         <div class="glass faq-item">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Bagaimana cara memastikan sambungan las presisi dan tidak over budget?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Kami menerapkan shop drawing yang jelas, QC sambungan serta transparansi lingkup material dan jasa sejak awal.')">
+            <button type="button" class="voice-btn" data-speaking="false" onclick="event.stopPropagation(); speakText('Kami menerapkan shop drawing yang jelas, QC sambungan serta transparansi lingkup material dan jasa sejak awal.', this)">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              Dengarkan
+              <span class="voice-label">Dengarkan</span>
             </button>
           </div>
           <div class="faq-a">Melalui <em>shop drawing</em> terverifikasi, QC pengelasan &amp; baut, serta rincian lingkup pekerjaan yang disepakati sebelum fabrikasi.</div>
@@ -479,9 +480,9 @@
         <div class="glass faq-item">
           <div class="faq-q" onclick="toggleFaq(this)">
             <span>Apakah melayani bongkar pasang (dismantling) dan modifikasi baja WF?</span>
-            <button type="button" class="voice-btn" onclick="event.stopPropagation(); speakText('Ya, kami melayani bongkar pasang, modifikasi, dan perkuatan struktur baja WF eksisting sesuai standar K3.')">
+            <button type="button" class="voice-btn" data-speaking="false" onclick="event.stopPropagation(); speakText('Ya, kami melayani bongkar pasang, modifikasi, dan perkuatan struktur baja WF eksisting sesuai standar K3.', this)">
               <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-              Dengarkan
+              <span class="voice-label">Dengarkan</span>
             </button>
           </div>
           <div class="faq-a">Ya, kami melayani bongkar pasang, modifikasi, dan perkuatan struktur baja WF eksisting dengan standar K3.</div>
@@ -567,17 +568,109 @@
   </div>
 
   <script>
-    function toggleFaq(el) { el.parentElement.classList.toggle('open'); }
-    function speakText(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'id-ID';
-        utter.rate = 0.98;
-        window.speechSynthesis.speak(utter);
+    function toggleFaq(el) {
+      el.parentElement.classList.toggle('open');
+    }
+
+    let activeVoiceBtn = null;
+
+    function resetVoiceButtons() {
+      document.querySelectorAll('.voice-btn[data-speaking="true"]').forEach(btn => {
+        btn.dataset.speaking = 'false';
+        const label = btn.querySelector('.voice-label');
+        if (label) label.textContent = 'Dengarkan';
+      });
+      activeVoiceBtn = null;
+    }
+
+    function normalizeSpeechText(text) {
+      return text
+        .replace(/\bPT\b/g, 'P T')
+        .replace(/\bWF\b/g, 'W F')
+        .replace(/\bRAB\b/g, 'R A B')
+        .replace(/\bK3\b/g, 'K tiga')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function pickIndonesianVoice() {
+      const voices = window.speechSynthesis.getVoices() || [];
+      return (
+        voices.find(v => /id[-_]ID/i.test(v.lang) && /natural|google|microsoft|gadis|ardi/i.test(v.name)) ||
+        voices.find(v => /id[-_]ID/i.test(v.lang)) ||
+        voices.find(v => /^id\b/i.test(v.lang)) ||
+        null
+      );
+    }
+
+    function speakText(text, btnEl) {
+      if (!('speechSynthesis' in window)) {
+        alert('Browser ini tidak mendukung fitur suara otomatis.');
+        return;
+      }
+
+      const synth = window.speechSynthesis;
+      const isSameButton = activeVoiceBtn && activeVoiceBtn === btnEl && (synth.speaking || synth.pending);
+
+      synth.cancel();
+      resetVoiceButtons();
+
+      if (isSameButton) return;
+
+      const runUtterance = () => {
+        const utter = new SpeechSynthesisUtterance(normalizeSpeechText(text));
+        const idVoice = pickIndonesianVoice();
+
+        if (idVoice) {
+          utter.voice = idVoice;
+          utter.lang = idVoice.lang;
+        } else {
+          utter.lang = 'id-ID';
+        }
+
+        utter.rate = 0.94;
+        utter.pitch = 1.0;
+        utter.volume = 1.0;
+
+        if (btnEl) {
+          activeVoiceBtn = btnEl;
+          btnEl.dataset.speaking = 'true';
+          const label = btnEl.querySelector('.voice-label');
+          if (label) label.textContent = 'Stop';
+        }
+
+        utter.onend = () => resetVoiceButtons();
+        utter.onerror = () => {
+          resetVoiceButtons();
+          if (!idVoice) {
+            alert('Suara Bahasa Indonesia belum terpasang di perangkat ini. Silakan aktifkan paket TTS id-ID di pengaturan OS/browser.');
+          }
+        };
+
+        setTimeout(() => synth.speak(utter), 60);
+      };
+
+      if (synth.getVoices().length === 0) {
+        const onVoices = () => {
+          synth.removeEventListener('voiceschanged', onVoices);
+          runUtterance();
+        };
+        synth.addEventListener('voiceschanged', onVoices);
+        setTimeout(runUtterance, 250);
+      } else {
+        runUtterance();
       }
     }
-    function toggleChat() { document.getElementById('chatBox').classList.toggle('open'); }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      window.addEventListener('beforeunload', () => window.speechSynthesis.cancel());
+    }
+
+    function toggleChat() {
+      document.getElementById('chatBox').classList.toggle('open');
+    }
+
     function appendMsg(container, cls, text) {
       const div = document.createElement('div');
       div.className = 'msg ' + cls;
@@ -585,14 +678,17 @@
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
     }
+
     function sendMsg(e) {
       e.preventDefault();
       const input = document.getElementById('chatInput');
       const body = document.getElementById('chatBody');
       const text = input.value.trim();
       if (!text) return;
+
       appendMsg(body, 'msg-user', text);
       input.value = '';
+
       const q = text.toLowerCase();
       let reply = 'Kami melayani fabrikasi & erection baja WF bergaransi K3. Hubungi WA 6281617717888 untuk survei & RAB gratis.';
       if (q.includes('bongkar') || q.includes('modifikasi')) {
@@ -600,6 +696,7 @@
       } else if (q.includes('harga') || q.includes('rab') || q.includes('survei')) {
         reply = 'Gratis survei lokasi & perhitungan teknis berdasarkan gambar kerja untuk Jabodetabek, Cikarang, dan Karawang.';
       }
+
       setTimeout(() => appendMsg(body, 'msg-bot', reply), 350);
     }
   </script>
